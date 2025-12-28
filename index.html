@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025-2028 完美全能寶典</title>
+<style>
+:root {
+--primary: #5e35b1; /* 佛法紫 */
+--holiday: #d32f2f; /* 假日紅 */
+--accent: #00897b; /* 規劃綠 */
+--thai: #f57f17; /* 泰國橘 */
+--tibet: #b71c1c; /* 藏紅 */
+--dao: #33691e; /* 道教青 */
+--star: #1565c0; /* 星座藍 */
+--bg: #f8f9fa;
+}
+body {
+font-family: "Microsoft JhengHei", "Heiti TC", serif;
+background: var(--bg);
+margin: 0;
+padding: 10px;
+display: flex;
+justify-content: center;
+}
+.container {
+background: white;
+width: 100%;
+max-width: 480px;
+border-radius: 20px;
+box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+overflow: hidden;
+min-height: 95vh;
+display: flex;
+flex-direction: column;
+}
+
+/* 導航頁籤 */
+.tabs { display: flex; background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 30; }
+.tab { flex: 1; padding: 12px; text-align: center; font-weight: bold; color: #aaa; cursor: pointer; transition: 0.3s; font-size: 0.9rem; }
+.tab.active { color: var(--primary); border-bottom: 3px solid var(--primary); background: #fdfbff; }
+
+.section { display: none; padding: 15px; animation: fadeIn 0.3s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+/* === P1: 月曆 === */
+.month-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; margin-bottom: 10px; }
+.month-title { font-size: 1.5rem; font-weight: bold; color: var(--primary); font-family: "Times New Roman", serif; }
+.nav-btn { background: #eee; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.week-day { font-size: 0.8rem; font-weight: bold; color: #666; padding-bottom: 5px; }
+.week-day.red { color: var(--holiday); }
+
+.day-cell { aspect-ratio: 1; border: 1px solid #eee; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; position: relative; background: #fff; }
+.day-cell.today { border: 2px solid var(--primary); background: #ede7f6; }
+.day-cell.selected { background: var(--primary); color: white !important; }
+.day-cell.selected .l-date { color: rgba(255,255,255,0.8); }
+.day-cell.selected .g-num { color: white !important; }
+
+.g-num { font-size: 1.2rem; font-weight: bold; font-family: "Times New Roman", serif; color: #333; }
+.g-num.is-holiday { color: var(--holiday); }
+
+.l-date { font-size: 0.65rem; color: #888; margin-top: 2px; }
+.l-date.is-holiday { color: var(--holiday); }
+
+.dot { width: 5px; height: 5px; border-radius: 50%; background: transparent; margin-top: 2px; }
+.dot.active { background: #9c27b0; }
+
+/* === P2: 單日詳情 === */
+.date-display { text-align: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+.big-date { font-size: 1.8rem; font-weight: bold; color: var(--primary); }
+.sub-date { font-size: 1.3rem; color: #333; margin-top: 5px; font-weight: bold; }
+
+.quote-block { background: #fff8e1; border-left: 4px solid #ffc107; padding: 10px; margin-bottom: 15px; border-radius: 6px; font-size: 0.9rem; color: #5d4037; font-weight: bold; font-family: "KaiTi", serif; }
+
+.merit-card { background: linear-gradient(135deg, #4a148c 0%, #7b1fa2 100%); border-radius: 16px; padding: 15px; color: white; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(74, 20, 140, 0.4); text-align: center; }
+.merit-num { font-size: 2.2rem; font-weight: bold; color: #ffd700; margin: 5px 0; }
+
+.info-list { border: 1px solid #eee; border-radius: 12px; overflow: hidden; margin-bottom: 15px; }
+.info-row { display: flex; padding: 12px; border-bottom: 1px solid #f5f5f5; align-items: flex-start; }
+.info-icon { width: 30px; font-size: 1.2rem; text-align: center; margin-right: 10px; padding-top: 2px; }
+.info-content { flex: 1; font-size: 0.95rem; line-height: 1.5; }
+
+.culture-story { display: block; margin-top: 5px; font-size: 0.85rem; padding: 6px 10px; border-radius: 6px; line-height: 1.4; }
+.story-thai { color: #e65100; background: #fff3e0; border-left: 3px solid #ef6c00; }
+.story-tibet { color: #880e4f; background: #fce4ec; border-left: 3px solid #c2185b; }
+.story-dao { color: #33691e; background: #f1f8e9; border-left: 3px solid #558b2f; }
+
+/* === P3: 個人規劃 === */
+.plan-box { background: #fff; border: 2px dashed #b2dfdb; border-radius: 16px; padding: 15px; margin-bottom: 15px; }
+.plan-title { font-weight: bold; color: var(--accent); margin-bottom: 10px; display: flex; justify-content: space-between; }
+.todo-input-group { display: flex; gap: 5px; margin-bottom: 10px; }
+.todo-input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 6px; }
+.todo-btn { background: var(--accent); color: white; border: none; padding: 0 12px; border-radius: 6px; font-weight: bold; }
+.todo-list { list-style: none; padding: 0; margin: 0; }
+.todo-item { display: flex; align-items: center; justify-content: space-between; padding: 8px; border-bottom: 1px solid #eee; font-size: 0.95rem; }
+.todo-del { color: #d32f2f; cursor: pointer; padding: 0 5px; }
+.note-area { width: 100%; height: 100px; padding: 10px; border: 1px solid #ddd; border-radius: 10px; font-size: 0.95rem; resize: none; box-sizing: border-box; margin-top: 5px; }
+.save-note-btn { width: 100%; background: #00796b; color: white; border: none; padding: 10px; border-radius: 8px; margin-top: 5px; font-weight: bold; }
+
+/* === P4: 雙星運勢 === */
+.section-title { text-align: center; font-weight: bold; color: #555; margin: 20px 0 10px; border-bottom: 2px solid #eee; padding-bottom: 5px; }
+.z-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 15px; }
+.z-btn { background: #f5f5f5; border: 1px solid #eee; padding: 8px 0; text-align: center; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+.z-btn:hover { background: #eee; }
+.z-btn.active { background: var(--primary); color: white; }
+.z-btn.active-star { background: var(--star); color: white; }
+
+.fortune-detail { display: none; background: white; border: 1px solid #eee; border-radius: 16px; overflow: hidden; animation: fadeIn 0.3s; margin-top: 10px; margin-bottom: 30px; }
+.fd-header { background: #fff3e0; padding: 12px; text-align: center; border-bottom: 1px solid #ffe0b2; font-weight: bold; color: #e65100; }
+.fd-header.star-mode { background: #e3f2fd; color: #1565c0; border-bottom: 1px solid #bbdefb; }
+.fd-list { padding: 15px; }
+.fd-row { display: flex; margin-bottom: 8px; font-size: 0.9rem; align-items: flex-start; }
+.fd-icon { width: 25px; font-size: 1.1rem; }
+.badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; color: white; margin-right: 5px; }
+.bg-luck { background: #4caf50; } .bg-bad { background: #f44336; } .bg-warn { background: #ff9800; } .bg-info { background: #1976d2; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<div class="tabs">
+<div class="tab active" onclick="switchTab(0)">📅 月曆</div>
+<div class="tab" onclick="switchTab(1)">📜 詳情</div>
+<div class="tab" onclick="switchTab(2)">📝 規劃</div>
+<div class="tab" onclick="switchTab(3)">🐯 雙星運勢</div>
+</div>
+
+<input type="date" id="dateInput" style="display:none;">
+
+<div id="p0" class="section active">
+<div class="month-header">
+<button class="nav-btn" onclick="changeMonth(-1)">❮</button>
+<div class="month-title" id="calendarTitle"></div>
+<button class="nav-btn" onclick="changeMonth(1)">❯</button>
+</div>
+<div class="calendar-grid">
+<div class="week-day red">日</div>
+<div class="week-day">一</div>
+<div class="week-day">二</div>
+<div class="week-day">三</div>
+<div class="week-day">四</div>
+<div class="week-day">五</div>
+<div class="week-day red">六</div>
+</div>
+<div class="calendar-grid" id="calendarBody"></div>
+<div style="text-align:center; margin-top:15px; font-size:0.85rem; color:#666;">
+💡 點擊日期可切換至詳情與筆記
+</div>
+</div>
+
+<div id="p1" class="section">
+<div class="date-display">
+<div class="big-date" id="displayDate"></div>
+<div class="sub-date" id="displayLunar"></div>
+</div>
+<div class="quote-block"><span id="qText">載入中...</span></div>
+<div class="merit-card">
+<div style="font-size:0.9rem; opacity:0.9;">藏傳功德倍數</div>
+<div class="merit-num" id="mNum">1x</div>
+<div style="font-size:0.9rem;" id="mReason">平日累積</div>
+</div>
+<div class="info-list" style="background:#fff3e0;">
+<div class="info-row">
+<div class="info-icon">🧭</div>
+<div class="info-content">
+<b>今日方位與宜忌：</b><br>
+<span style="font-size:0.85rem">財神: <span id="dirWealth"></span> / 煞方: <span id="dirBad" style="color:red"></span></span><br>
+<span style="color:green; font-size:0.8rem">宜: <span id="yiList"></span></span><br>
+<span style="color:red; font-size:0.8rem">忌: <span id="jiList"></span></span>
+</div>
+</div>
+</div>
+<div class="info-list">
+<div class="info-row">
+<div class="info-icon">🏮</div>
+<div class="info-content">
+<div id="lStr"></div>
+<span id="daoStory" class="culture-story story-dao"></span>
+</div>
+</div>
+<div class="info-row">
+<div class="info-icon">🏔️</div>
+<div class="info-content">
+<div id="tStr"></div>
+<span id="tibetStory" class="culture-story story-tibet"></span>
+</div>
+</div>
+<div class="info-row">
+<div class="info-icon">🐘</div>
+<div class="info-content">
+<div id="thaiStr"></div>
+<span id="thaiStory" class="culture-story story-thai"></span>
+</div>
+</div>
+</div>
+</div>
+
+<div id="p2" class="section">
+<div style="text-align:center; margin-bottom:10px; font-weight:bold; color:#555;">
+<span id="planDateTitle"></span> 的規劃
+</div>
+<div class="plan-box">
+<div class="plan-title">📌 待辦行程</div>
+<div class="todo-input-group">
+<input type="text" id="todoInput" class="todo-input" placeholder="新增行程...">
+<button onclick="addTodo()" class="todo-btn">＋</button>
+</div>
+<ul id="todoList" class="todo-list"></ul>
+<div id="noTodo" style="text-align:center; color:#aaa; font-size:0.8rem; margin-top:5px;">無行程</div>
+</div>
+<div class="plan-box" style="border-color:#ffcc80; background:#fff8e1;">
+<div class="plan-title" style="color:#e65100;">🎯 筆記與目標進度</div>
+<textarea id="noteInput" class="note-area" placeholder="寫下今天的修行心得、目標進度或是備忘錄..."></textarea>
+<button class="save-note-btn" onclick="saveNote()">💾 儲存筆記</button>
+<div id="saveMsg" style="text-align:center; color:#e65100; opacity:0; margin-top:5px; font-size:0.8rem;">已儲存</div>
+</div>
+</div>
+
+<div id="p3" class="section">
+<div style="text-align:center;margin-bottom:10px;color:#666;">點擊圖示查看今日詳解</div>
+
+<div class="section-title">🐯 12生肖運勢</div>
+<div class="z-grid" id="zList"></div>
+
+<div class="section-title">🌌 12星座運勢</div>
+<div class="z-grid" id="starList"></div>
+
+<div id="fortuneDetail" class="fortune-detail">
+<div class="fd-header" id="fdTitle"></div>
+<div class="fd-list">
+<div class="fd-row"><div class="fd-icon">⭐</div><div id="fdStars" style="color:#ffb300; font-size:1.1rem"></div></div>
+<div class="fd-row"><div class="fd-icon">💬</div><div id="fdDesc" style="font-weight:bold; color:#555;"></div></div>
+
+<div id="zodiacOnly">
+<div class="fd-row"><div class="fd-icon">🎨</div><div><span class="badge bg-luck">吉色</span><span id="fdColorG"></span> <span class="badge bg-bad">忌</span><span id="fdColorB"></span></div></div>
+<div class="fd-row"><div class="fd-icon">🧭</div><div><span class="badge bg-luck">吉位</span><span id="fdDirG"></span> <span class="badge bg-bad">凶</span><span id="fdDirB"></span></div></div>
+<div style="border-top:1px dashed #ddd; margin:8px 0;"></div>
+<div class="fd-row"><div class="fd-icon">👍</div><div><span class="badge bg-luck">宜做</span><span id="fdDo"></span></div></div>
+<div class="fd-row"><div class="fd-icon">🚫</div><div><span class="badge bg-bad">避免</span><span id="fdDont"></span></div></div>
+<div class="fd-row"><div class="fd-icon">💊</div><div><span class="badge bg-warn">健康</span><span id="fdHealth"></span></div></div>
+<div class="fd-row"><div class="fd-icon">⚠️</div><div><span class="badge bg-warn">安全</span><span id="fdSafety"></span></div></div>
+</div>
+
+<div id="starOnly" style="display:none;">
+<div class="fd-row"><div class="fd-icon">🔢</div><div><span class="badge bg-info">幸運數字</span><span id="stNum"></span></div></div>
+<div class="fd-row"><div class="fd-icon">🎨</div><div><span class="badge bg-info">幸運色</span><span id="stColor"></span></div></div>
+<div class="fd-row"><div class="fd-icon">❤️</div><div><span class="badge bg-info">感情運</span><span id="stLove"></span></div></div>
+<div class="fd-row"><div class="fd-icon">💼</div><div><span class="badge bg-info">工作運</span><span id="stWork"></span></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// === 1. 資料庫 (2024-2028) ===
+const lNewYears = {
+2024: new Date("2024-02-10"),
+2025: new Date("2025-01-29"),
+2026: new Date("2026-02-17"),
+2027: new Date("2027-02-06"),
+2028: new Date("2028-01-26")
+};
+// 修正: 2025年有閏六月，共13個月。補上缺少的數據以修復 2026/1月 的顯示。
+const lData = {
+2024: [29,30,29,30,29,30,29,30,30,29,30,29],
+2025: [29,30,29,30,30,29,30,30,29,30,29,30,29], // 修正為 13 個月
+// 安全檢查：若月份超出範圍（例如閏月導致 m=13），回傳臘月或提示
+const monName = mStr[m-1] || "臘";
+return `${monName}月 ${dStr[d-1]}`;
+}
+
+// 月曆用簡化版 (修正：初一顯示月，其他顯示日)
+function toChiDateShort(m, d) {
+const monName = ["正","二","三","四","五","六","七","八","九","十","冬","臘"][m-1] || "臘";
+if(d===1) return `${monName}月`;
+
+return ["初一","初二","初三","初四","初五","初六","初七","初八","初九","初十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"][d-1];
+}
+
+function renderCalendar() {
+document.getElementById('calendarTitle').innerText = `${viewYear}年 ${viewMonth+1}月`;
+const container = document.getElementById('calendarBody'); container.innerHTML = "";
+const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+const daysInMonth = new Date(viewYear, viewMonth+1, 0).getDate();
+
+for(let i=0; i<firstDay; i++) container.appendChild(document.createElement('div'));
+
+for(let d=1; d<=daysInMonth; d++) {
+const thisDate = new Date(viewYear, viewMonth, d);
+const mmdd = (viewMonth+1).toString().padStart(2,'0') + "-" + d.toString().padStart(2,'0');
+const lunar = getLunar(thisDate);
+const lKey = (lunar.m<10?"0":"")+lunar.m+"-"+(lunar.d<10?"0":"")+lunar.d;
+
+const isWeekend = (thisDate.getDay()===0 || thisDate.getDay()===6);
+const isRedDay = isWeekend || holidays[mmdd];
+const isEvent = lEvents[lKey];
+const isTibet = [8,10,15,30].includes(lunar.d);
+
+const cell = document.createElement('div');
+const isSelected = (formatDate(thisDate) === formatDate(currDate));
+const isToday = (formatDate(thisDate) === formatDate(new Date()));
+
+cell.className = `day-cell ${isSelected?'selected':''}`;
+if(isToday && !isSelected) cell.classList.add('today');
+
+let lText = toChiDateShort(lunar.m, lunar.d);
+if(solarTerms[mmdd]) lText = solarTerms[mmdd];
+if(isEvent) lText = isEvent.substring(0,2)+"..";
+
+cell.innerHTML = `<div class="g-num ${isRedDay?'is-holiday':''}">${d}</div><div class="l-date ${isRedDay?'is-holiday':''}">${lText}</div><div class="dot ${isEvent||isTibet?'active':''}"></div>`;
+cell.onclick = () => { currDate = thisDate; renderAll(); switchTab(1); };
+container.appendChild(cell);
+}
+}
+
+function changeMonth(d) { viewMonth+=d; if(viewMonth>11){viewMonth=0;viewYear++;} if(viewMonth<0){viewMonth=11;viewYear--;} renderCalendar(); }
+
+function renderDetail() {
+const dStr = formatDate(currDate);
+const mmdd = (currDate.getMonth()+1).toString().padStart(2,'0') + "-" + currDate.getDate().toString().padStart(2,'0');
+const year = currDate.getFullYear();
+let h=0; for(let c of dStr) h=c.charCodeAt(0)+((h<<5)-h); h=Math.abs(h);
+
+document.getElementById('displayDate').innerText = `${year}年 ${currDate.getMonth()+1}月 ${currDate.getDate()}日`;
+document.getElementById('qText').innerText = QUOTES[h%QUOTES.length];
+
+const dirs = ["正北","東北","正東","東南","正南","西南","正西","西北"];
+document.getElementById('dirWealth').innerText = dirs[h%8];
+document.getElementById('dirBad').innerText = dirs[(h+5)%8];
+
+let yiArr=[], jiArr=[];
+for(let i=0; i<3; i++) yiArr.push(YI_POOL[(h+i)%YI_POOL.length]);
+for(let i=0; i<2; i++) jiArr.push(JI_POOL[(h+i+5)%JI_POOL.length]);
+document.getElementById('yiList').innerText = yiArr.join(", ");
+document.getElementById('jiList').innerText = jiArr.join(", ");
+
+const lunar = getLunar(currDate);
+const lKey = (lunar.m<10?"0":"")+lunar.m+"-"+(lunar.d<10?"0":"")+lunar.d;
+let lTag = lEvents[lKey] ? `<span class="tag t-org">${lEvents[lKey]}</span>` : "";
+if(solarTerms[mmdd]) lTag += `<span class="tag t-grn">${solarTerms[mmdd]}</span>`;
+if(holidays[mmdd]) lTag += `<span class="tag t-red">${holidays[mmdd]}</span>`;
+
+const lFullText = `農曆 ${getLunarString(lunar.m, lunar.d)}`;
+document.getElementById('lStr').innerHTML = `${lFullText} ${lTag}`;
+document.getElementById('displayLunar').innerText = `${lFullText} ${lTag.replace(/<[^>]*>?/gm, '')}`;
+document.getElementById('daoStory').innerText = DAO_CULTURE[h % DAO_CULTURE.length];
+
+let tDay = lunar.d - 1; if(tDay<=0) tDay=30;
+let mVal=1, mReason="平日累積";
+if(lunar.m===1) { mVal=100000000; mReason="神變月 (億倍)"; }
+if(tDay===8) { mVal=1000; mReason="藥師佛日"; } else if(tDay===15) { mVal=1000000; mReason="滿月"; } else if(tDay===30) { mVal=900000000; mReason="晦日"; }
+
+let fmtVal = "1倍";
+if(mVal >= 100000000) fmtVal = (mVal/100000000) + "億倍";
+else if(mVal >= 10000) fmtVal = (mVal/10000) + "萬倍";
+else if(mVal >= 1000) fmtVal = mVal + "倍";
+
+document.getElementById('mNum').innerText = fmtVal;
+document.getElementById('mReason').innerText = mReason;
+document.getElementById('tStr').innerHTML = `藏曆初${tDay} · ${mReason}`;
+document.getElementById('tibetStory').innerText = TIBET_CULTURE[(h+1) % TIBET_CULTURE.length];
+
+document.getElementById('thaiStr').innerHTML = `佛曆 ${year+543}年`;
+document.getElementById('thaiStory').innerText = THAI_CULTURE[h % THAI_CULTURE.length];
+
+renderPlanner();
+const activeZ = document.querySelector('.z-btn.active'); if(activeZ) activeZ.click();
+const activeS = document.querySelector('.z-btn.active-star'); if(activeS) activeS.click();
+}
+
+function renderPlanner() {
+const dKey = formatDate(currDate);
+document.getElementById('planDateTitle').innerText = dKey;
+const todos = JSON.parse(localStorage.getItem('todo_'+dKey) || "[]");
+const list = document.getElementById('todoList'); list.innerHTML = "";
+if(todos.length === 0) document.getElementById('noTodo').style.display='block';
+else {
+document.getElementById('noTodo').style.display='none';
+todos.forEach((t, i) => {
+const li = document.createElement('li'); li.className='todo-item';
+li.innerHTML = `<span>${t}</span><span class="todo-del" onclick="delTodo(${i})">×</span>`;
+list.appendChild(li);
+});
+}
+document.getElementById('noteInput').value = localStorage.getItem('note_'+dKey) || "";
+}
+function addTodo() {
+const v = document.getElementById('todoInput').value.trim();
+if(!v) return;
+const dKey = formatDate(currDate);
+const todos = JSON.parse(localStorage.getItem('todo_'+dKey) || "[]");
+todos.push(v); localStorage.setItem('todo_'+dKey, JSON.stringify(todos));
+document.getElementById('todoInput').value = ""; renderPlanner();
+}
+function delTodo(i) {
+const dKey = formatDate(currDate);
+const todos = JSON.parse(localStorage.getItem('todo_'+dKey) || "[]");
+todos.splice(i, 1); localStorage.setItem('todo_'+dKey, JSON.stringify(todos)); renderPlanner();
+}
+function saveNote() {
+const dKey = formatDate(currDate);
+localStorage.setItem('note_'+dKey, document.getElementById('noteInput').value);
+const msg = document.getElementById('saveMsg'); msg.style.opacity = 1; setTimeout(()=>msg.style.opacity=0, 2000);
+}
+
+// 生肖與星座邏輯
+const zIcon=["🐭","🐮","🐯","🐰","🐲","🐍","🐴","🐐","🐵","🐔","🐶","🐷"];
+const zName=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
+const zList = document.getElementById('zList');
+zIcon.forEach((icon, i) => {
+const b=document.createElement('div'); b.className='z-btn'; b.innerHTML=icon;
+b.onclick=()=>{
+document.querySelectorAll('.z-btn').forEach(e=>e.classList.remove('active'));
+document.querySelectorAll('.z-btn').forEach(e=>e.classList.remove('active-star'));
+b.classList.add('active');
+
+const seed = formatDate(currDate) + i; let h=0; for(let c of seed) h=c.charCodeAt(0)+((h<<5)-h); h=Math.abs(h);
+document.getElementById('fortuneDetail').style.display='block';
+document.getElementById('fdTitle').innerText = `${icon} ${zName[i]} - 今日詳解`;
+document.getElementById('fdTitle').className = "fd-header";
+
+document.getElementById('fdStars').innerText = "⭐⭐⭐⭐⭐".slice(0,(h%3)+3);
+document.getElementById('fdDesc').innerText = "今日運勢平穩，適合按部就班。";
+
+document.getElementById('zodiacOnly').style.display='block';
+document.getElementById('starOnly').style.display='none';
+
+const col = Z_COLORS[h%Z_COLORS.length];
+document.getElementById('fdColorG').innerText = col.g; document.getElementById('fdColorB').innerText = col.b;
+const dirs = ["東","南","西","北","東南","東北","西南","西北"];
+document.getElementById('fdDirG').innerText = dirs[h%8]; document.getElementById('fdDirB').innerText = dirs[(h+4)%8];
+document.getElementById('fdDo').innerText = Z_DO[h%Z_DO.length];
+document.getElementById('fdDont').innerText = Z_DONT[(h+2)%Z_DONT.length];
+document.getElementById('fdHealth').innerText = Z_HEALTH[h%Z_HEALTH.length];
+document.getElementById('fdSafety').innerText = Z_SAFETY[h%Z_SAFETY.length];
+}
+zList.appendChild(b);
+});
+
+const starList = document.getElementById('starList');
+S_ICONS.forEach((icon, i) => {
+const b=document.createElement('div'); b.className='z-btn'; b.innerHTML=icon;
+b.onclick=()=>{
+document.querySelectorAll('.z-btn').forEach(e=>e.classList.remove('active'));
+document.querySelectorAll('.z-btn').forEach(e=>e.classList.remove('active-star'));
+b.classList.add('active-star');
+
+const seed = formatDate(currDate) + "S" + i; let h=0; for(let c of seed) h=c.charCodeAt(0)+((h<<5)-h); h=Math.abs(h);
+document.getElementById('fortuneDetail').style.display='block';
+document.getElementById('fdTitle').innerText = `${icon} ${S_NAMES[i]} - 今日星象`;
+document.getElementById('fdTitle').className = "fd-header star-mode";
+
+document.getElementById('fdStars').innerText = "⭐⭐⭐⭐⭐".slice(0,(h%3)+3);
+document.getElementById('fdDesc').innerText = S_LUCK[h%S_LUCK.length];
+
+document.getElementById('zodiacOnly').style.display='none';
+document.getElementById('starOnly').style.display='block';
+
+document.getElementById('stNum').innerText = (h%9)+1;
+document.getElementById('stColor').innerText = ["紅","藍","金","白","綠"][h%5];
+document.getElementById('stLove').innerText = ["甜蜜","平淡","爭執","激情"][h%4];
+document.getElementById('stWork').innerText = ["順利","卡關","加班","升遷"][h%4];
+}
+starList.appendChild(b);
+});
+
+function renderAll() { renderCalendar(); renderDetail(); document.getElementById('dateInput').value = formatDate(currDate); }
+window.switchTab = function(n) { document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===n)); for(let j=0;j<4;j++) document.getElementById('p'+j).style.display=j===n?'block':'none'; }
+
+initTaiwanTime(); renderAll();
+
+</script>
+
+</body>
+</html>
+
